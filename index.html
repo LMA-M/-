@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مبروك التخرج 🎓</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       قسم التخصيص السريع (تقدرين تعدلين الألوان من هنا لأي عميل)
+       ===================================================================== */
+    :root {
+      --bg-top: #fff5f8;
+      --bg-bottom: #fde8ef;
+      --card-bg: #ffffff;
+      --text-main: #3c2330;
+      --text-soft: #755365;
+      --pink-main: #e47a9f;
+      --pink-dark: #c85a82;
+      --pink-light: #fff0f5;
+      --gold-accent: #d4a64a;
+      --gold-soft: #fdf6e4;
+      --border-soft: #f5d8e2;
+      --shadow-card: 0 18px 45px rgba(180, 92, 126, 0.14);
+      --radius-lg: 26px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* أزهار زينة ثابتة ومرتبة في الزوايا فقط بدون تشتيت */
+    .corner-flower {
+      position: fixed;
+      width: 110px;
+      height: 110px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+    }
+
+    .corner-flower.top-right {
+      top: -12px;
+      right: -12px;
+    }
+
+    .corner-flower.bottom-left {
+      bottom: -12px;
+      left: -12px;
+      transform: rotate(180deg);
+    }
+
+    /* شريط علوي للتحكم بالصوت */
+    .top-bar {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 20;
+    }
+
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(180, 92, 126, 0.1);
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .audio-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--pink-main);
+      background: var(--pink-light);
+    }
+
+    /* البطاقة الرئيسية */
+    .container {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 32px 26px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeSlide 0.38s ease forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* رسم قبعة التخرج الواضحة في البداية */
+    .grad-illustration {
+      width: 136px;
+      height: 105px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gold-soft);
+      border: 1.5px solid #f0dca7;
+      border-radius: 22px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--pink-light);
+      color: var(--pink-dark);
+      border: 1px solid var(--border-soft);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text-soft);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .center-box {
+      text-align: center;
+    }
+
+    /* الأزرار */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: linear-gradient(135deg, var(--pink-main), var(--pink-dark));
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 14px 22px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(200, 90, 130, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 13px 26px rgba(200, 90, 130, 0.32);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: var(--pink-light);
+      color: var(--pink-dark);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #ffe3ed;
+      border-color: var(--pink-main);
+    }
+
+    /* شريط التقدم للمراحل */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--pink-light);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--pink-main), var(--gold-accent));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .question-title {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.55;
+      color: var(--text-main);
+      margin-bottom: 18px;
+    }
+
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: right;
+      background: #fff9fb;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--pink-main);
+      background: var(--pink-light);
+      transform: translateX(-3px);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+      opacity: 0.72;
+    }
+
+    .choice-btn.selected {
+      opacity: 1;
+      border-color: var(--pink-dark);
+      background: #ffe5ee;
+    }
+
+    /* صندوق الرد بعد اختيار القرار */
+    .feedback-box {
+      display: none;
+      margin-top: 18px;
+      background: var(--gold-soft);
+      border: 1.5px solid #edd69a;
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .feedback-box.visible {
+      display: block;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    .feedback-text {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.7;
+      color: #5c4314;
+      margin-bottom: 12px;
+    }
+
+    /* شاشة الرسالة الختامية */
+    .final-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .final-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-soft);
+      color: #8c6419;
+      border: 1px solid #ebd293;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .final-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    .photo-frame {
+      width: 100%;
+      max-height: 270px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 2px solid var(--border-soft);
+      margin-bottom: 18px;
+      background: var(--pink-light);
+      display: none;
+    }
+
+    .photo-frame.visible {
+      display: block;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .message-card {
+      background: #fff9fb;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .message-greeting {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--pink-dark);
+      margin-bottom: 10px;
+    }
+
+    .message-body {
+      font-size: 15px;
+      line-height: 1.9;
+      color: var(--text-main);
+      white-space: pre-line;
+      margin-bottom: 14px;
+    }
+
+    .message-sender {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-soft);
+      text-align: left;
+    }
+
+    .summary-box {
+      background: #fafafa;
+      border: 1px dashed #e2c6d0;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .summary-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    .summary-list {
+      list-style: none;
+      font-size: 13.5px;
+      color: var(--text-main);
+      line-height: 1.8;
+    }
+
+    .voice-box {
+      background: var(--gold-soft);
+      border: 1px solid #ecd496;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .voice-box.visible {
+      display: block;
+    }
+
+    .voice-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #6f4f12;
+      margin-bottom: 8px;
+    }
+
+    .voice-box audio {
+      width: 100%;
+      height: 36px;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 24px 18px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      .question-title {
+        font-size: 18px;
+      }
+
+      .corner-flower {
+        width: 82px;
+        height: 82px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- رسم زهرة هندسية واضحة في الزاوية العلوية اليمنى -->
+  <svg class="corner-flower top-right" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+    <circle cx="88" cy="34" r="18" fill="#f7c8d8" />
+    <circle cx="106" cy="52" r="18" fill="#f9d8e3" />
+    <circle cx="88" cy="70" r="18" fill="#f7c8d8" />
+    <circle cx="70" cy="52" r="18" fill="#f9d8e3" />
+    <circle cx="88" cy="52" r="10" fill="#e8be63" />
+    <path d="M24 96C42 84 60 72 82 56" stroke="#8fb39c" stroke-width="3" stroke-linecap="round" />
+    <ellipse cx="46" cy="82" rx="11" ry="6" transform="rotate(-28 46 82)" fill="#b9d4c2" />
+  </svg>
+
+  <!-- رسم زهرة هندسية واضحة في الزاوية السفلية اليسرى -->
+  <svg class="corner-flower bottom-left" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+    <circle cx="88" cy="34" r="18" fill="#f7c8d8" />
+    <circle cx="106" cy="52" r="18" fill="#f9d8e3" />
+    <circle cx="88" cy="70" r="18" fill="#f7c8d8" />
+    <circle cx="70" cy="52" r="18" fill="#f9d8e3" />
+    <circle cx="88" cy="52" r="10" fill="#e8be63" />
+    <path d="M24 96C42 84 60 72 82 56" stroke="#8fb39c" stroke-width="3" stroke-linecap="round" />
+    <ellipse cx="46" cy="82" rx="11" ry="6" transform="rotate(-28 46 82)" fill="#b9d4c2" />
+  </svg>
+
+  <!-- زر تشغيل/إيقاف الصوت -->
+  <div class="top-bar">
+    <button type="button" class="audio-btn" id="soundToggleBtn" aria-label="تشغيل أو إيقاف الصوت">
+      <span id="soundIcon">🔊</span>
+      <span id="soundText">الصوت: مفعل</span>
+    </button>
+  </div>
+
+  <!-- الحاوية الرئيسية -->
+  <main class="container">
+
+    <!-- 1. شاشة البداية -->
+    <section class="screen active" id="startScreen">
+      <div class="center-box">
+        <!-- رسم قبعة تخرج واضحة ومرتبة -->
+        <div class="grad-illustration">
+          <svg width="92" height="72" viewBox="0 0 92 72" fill="none" aria-hidden="true">
+            <polygon points="46,10 84,26 46,42 8,26" fill="#d4a64a" stroke="#9e7422" stroke-width="2" stroke-linejoin="round" />
+            <path d="M24 34V50C24 56 34 61 46 61C58 61 68 56 68 50V34" fill="#e47a9f" stroke="#b85276" stroke-width="2" stroke-linejoin="round" />
+            <line x1="76" y1="30" x2="76" y2="52" stroke="#9e7422" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="76" cy="55" r="4.5" fill="#d4a64a" />
+          </svg>
+        </div>
+
+        <div class="badge" id="occasionBadge"></div>
+        <h1 id="welcomeTitle"></h1>
+        <p class="subtitle" id="welcomeSubtitle"></p>
+
+        <button type="button" class="btn-primary" id="startBtn">
+          <span id="startBtnText"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. شاشة مراحل القرارات -->
+    <section class="screen" id="questionScreen">
+      <div class="progress-header">
+        <span id="stepCounter"></span>
+        <span id="recipientLabel"></span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <h2 class="question-title" id="questionText"></h2>
+      <div class="choices-list" id="choicesContainer"></div>
+
+      <div class="feedback-box" id="feedbackBox">
+        <p class="feedback-text" id="feedbackText"></p>
+        <button type="button" class="btn-primary" id="nextStepBtn">المرحلة التالية</button>
+      </div>
+    </section>
+
+    <!-- 3. شاشة الرسالة الختامية -->
+    <section class="screen" id="finalScreen">
+      <div class="final-header">
+        <div class="final-tag">
+          <!-- قبعة تخرج صغيرة واضحة في شارة النهاية -->
+          <svg width="18" height="14" viewBox="0 0 24 18" fill="none" aria-hidden="true">
+            <polygon points="12,2 22,6.5 12,11 2,6.5" fill="#b88628" />
+            <path d="M6 9V14C6 15.8 8.7 17 12 17C15.3 17 18 15.8 18 14V9" fill="#d4a64a" />
+          </svg>
+          <span id="finalBadgeText"></span>
+        </div>
+        <h2 class="final-title" id="finalTitle"></h2>
+      </div>
+
+      <!-- صورة اختيارية (إذا تم وضع رابط صورة تظهر تلقائياً) -->
+      <div class="photo-frame" id="photoFrame">
+        <img id="finalPhoto" src="" alt="صورة تذكار التخرج" />
+      </div>
+
+      <!-- مشغل مقطع صوتي أو إهداء صوتي اختياري -->
+      <div class="voice-box" id="voiceBox">
+        <div class="voice-label" id="voiceLabel"></div>
+        <audio id="voiceAudio" controls preload="metadata"></audio>
+      </div>
+
+      <!-- نص الرسالة -->
+      <div class="message-card">
+        <div class="message-greeting" id="messageGreeting"></div>
+        <div class="message-body" id="messageBody"></div>
+        <div class="message-sender" id="messageSender"></div>
+      </div>
+
+      <!-- ملخص اختيارات الخريجة -->
+      <div class="summary-box">
+        <div class="summary-title">اختياراتكِ خلال الرحلة:</div>
+        <ul class="summary-list" id="summaryList"></ul>
+      </div>
+
+      <button type="button" class="btn-secondary" id="restartBtn">إعادة التجربة من البداية</button>
+    </section>
+
+  </main>
+
+  <script>
+    /* =====================================================================
+       ملف الإعدادات الرئيسي (عدلّي النصوص والأسئلة والصور والصوت هنا فقط)
+       ===================================================================== */
+    const CONFIG = {
+      recipientName: "سارة",
+      occasionBadge: "لحظة التخرج",
+      welcomeTitle: "أخيراً وصلنا لخط النهاية يا سارة",
+      welcomeSubtitle: "قبل ما تفتحين رسالة التخرج، مرّي على ثلاث محطات سريعة من أيام الدراسة واختاري اللي يشبهكِ أكثر.",
+      startBtnText: "ابدئي الرحلة",
+
+      stages: [
+        {
+          question: "تتذكرين ليالي الفاينل والضغط؟ وش كان منقذكِ الأول وقت المذاكرة؟",
+          choices: [
+            {
+              label: "القهوة والسهر لآخر لحظة",
+              reply: "والقهوة تشهد إنكِ قدّها وقدود؛ تعبكِ ما راح هباءً."
+            },
+            {
+              label: "التخطيط والملخصات المرتبة",
+              reply: "الترتيب والهدوء كان لهم أثر كبير في وصولكِ لهاللحظة."
+            }
+          ]
+        },
+        {
+          question: "لما كان يطلع لكِ مشروع أو تسليم مفاجئ، وش كانت ردة فعلكِ؟",
+          choices: [
+            {
+              label: "أتوتر شوي بعدين أبدع فيه",
+              reply: "الجميل إنكِ دايم تخرجين بأفضل نتيجة حتى تحت الضغط."
+            },
+            {
+              label: "أقسم الشغل بهدوء وأخلصه بدري",
+              reply: "نفس بارد وثبات يدرّس؛ كفو عليكِ."
+            }
+          ]
+        },
+        {
+          question: "الحين وأنتِ في لحظة التخرج، وش أكثر شعور حاضر معكِ؟",
+          choices: [
+            {
+              label: "فخر كبير بكل خطوة وتعب عدّى",
+              reply: "من حقكِ تفخرين بكل يوم صبرتِ فيه وكمّلتِ."
+            },
+            {
+              label: "حماس لبداية مرحلة جديدة ومشرقة",
+              reply: "والقادم أجمل وأوسع بإذن الله؛ هذه بداية إنجازاتكِ."
+            }
+          ]
+        }
+      ],
+
+      finalScreen: {
+        badgeText: "رسالة التخرج",
+        title: "ألف مبروك التخرج يا سارة",
+        // ضعي رابط صورة هنا مثل: "graduation.jpg" أو اتركيه فارغاً "" لإخفاء إطار الصورة
+        photoUrl: "",
+        // ضعي رابط ملف صوتي مثل: "gift-audio.mp3" أو اتركيه فارغاً "" لإخفاء مشغل الصوت
+        voiceUrl: "",
+        voiceLabel: "إهداء صوتي خاص لكِ",
+        greeting: "إلى الخريجة المتميزة سارة،",
+        body: "مبارك لكِ تخرجكِ وتمام فرحتكِ. كانت رحلة مليئة بالاجتهاد، والاختبارات، والمحاولات، واللحظات التي أثبتّ فيها أنكِ أهل لكل طموح وضعتيه أمامكِ.\n\nأتمنى لكِ خطوات مليئة بالتوفيق والبركة، وأن يفتح الله لكِ أبواب نجاح تليق بقلبكِ وجهدكِ.",
+        sender: "بكل فخر ومحبة"
+      }
+    };
+
+    /* =====================================================================
+       منطق تشغيل الصفحات والصوت (لا تحتاجين لتعديله غالباً)
+       ===================================================================== */
+    let currentStageIndex = 0;
+    let selectedAnswers = [];
+    let isSoundEnabled = true;
+    let audioCtx = null;
+
+    const startScreen = document.getElementById("startScreen");
+    const questionScreen = document.getElementById("questionScreen");
+    const finalScreen = document.getElementById("finalScreen");
+
+    const occasionBadge = document.getElementById("occasionBadge");
+    const welcomeTitle = document.getElementById("welcomeTitle");
+    const welcomeSubtitle = document.getElementById("welcomeSubtitle");
+    const startBtn = document.getElementById("startBtn");
+    const startBtnText = document.getElementById("startBtnText");
+
+    const stepCounter = document.getElementById("stepCounter");
+    const recipientLabel = document.getElementById("recipientLabel");
+    const progressFill = document.getElementById("progressFill");
+    const questionText = document.getElementById("questionText");
+    const choicesContainer = document.getElementById("choicesContainer");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const feedbackText = document.getElementById("feedbackText");
+    const nextStepBtn = document.getElementById("nextStepBtn");
+
+    const finalBadgeText = document.getElementById("finalBadgeText");
+    const finalTitle = document.getElementById("finalTitle");
+    const photoFrame = document.getElementById("photoFrame");
+    const finalPhoto = document.getElementById("finalPhoto");
+    const voiceBox = document.getElementById("voiceBox");
+    const voiceLabel = document.getElementById("voiceLabel");
+    const voiceAudio = document.getElementById("voiceAudio");
+    const messageGreeting = document.getElementById("messageGreeting");
+    const messageBody = document.getElementById("messageBody");
+    const messageSender = document.getElementById("messageSender");
+    const summaryList = document.getElementById("summaryList");
+    const restartBtn = document.getElementById("restartBtn");
+
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
+    const soundIcon = document.getElementById("soundIcon");
+    const soundText = document.getElementById("soundText");
+
+    // نغمة لطيفة هادئة عند الضغط على الأزرار بدون ملفات خارجية
+    function playSoftTone(freq = 523.25, duration = 0.14) {
+      if (!isSoundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration + 0.02);
+      } catch (e) {
+        // تجاهل الخطأ إذا منع المتصفح الصوت
+      }
+    }
+
+    function playCelebrationChime() {
+      playSoftTone(523.25, 0.14);
+      setTimeout(() => playSoftTone(659.25, 0.14), 110);
+      setTimeout(() => playSoftTone(783.99, 0.22), 220);
+    }
+
+    function showScreen(targetScreen) {
+      [startScreen, questionScreen, finalScreen].forEach((screen) => {
+        screen.classList.remove("active");
+      });
+      targetScreen.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function initContent() {
+      document.title = `${CONFIG.finalScreen.title}`;
+      occasionBadge.textContent = CONFIG.occasionBadge;
+      welcomeTitle.textContent = CONFIG.welcomeTitle;
+      welcomeSubtitle.textContent = CONFIG.welcomeSubtitle;
+      startBtnText.textContent = CONFIG.startBtnText;
+      recipientLabel.textContent = `رحلة ${CONFIG.recipientName}`;
+
+      finalBadgeText.textContent = CONFIG.finalScreen.badgeText;
+      finalTitle.textContent = CONFIG.finalScreen.title;
+      messageGreeting.textContent = CONFIG.finalScreen.greeting;
+      messageBody.textContent = CONFIG.finalScreen.body;
+      messageSender.textContent = CONFIG.finalScreen.sender;
+
+      if (CONFIG.finalScreen.photoUrl && CONFIG.finalScreen.photoUrl.trim() !== "") {
+        finalPhoto.src = CONFIG.finalScreen.photoUrl.trim();
+        photoFrame.classList.add("visible");
+      } else {
+        photoFrame.classList.remove("visible");
+      }
+
+      if (CONFIG.finalScreen.voiceUrl && CONFIG.finalScreen.voiceUrl.trim() !== "") {
+        voiceLabel.textContent = CONFIG.finalScreen.voiceLabel || "مقطع صوتي مخصص";
+        voiceAudio.src = CONFIG.finalScreen.voiceUrl.trim();
+        voiceBox.classList.add("visible");
+      } else {
+        voiceBox.classList.remove("visible");
+      }
+    }
+
+    function renderStage(index) {
+      const stage = CONFIG.stages[index];
+      const total = CONFIG.stages.length;
+
+      stepCounter.textContent = `المرحلة ${index + 1} من ${total}`;
+      progressFill.style.width = `${((index + 1) / total) * 100}%`;
+      questionText.textContent = stage.question;
+
+      choicesContainer.innerHTML = "";
+      feedbackBox.classList.remove("visible");
+      feedbackText.textContent = "";
+
+      nextStepBtn.textContent = index === total - 1 ? "افتحي رسالة التخرج" : "المرحلة التالية";
+
+      stage.choices.forEach((choice) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.textContent = choice.label;
+
+        btn.addEventListener("click", () => {
+          playSoftTone(587.33, 0.13);
+          const allButtons = choicesContainer.querySelectorAll(".choice-btn");
+          allButtons.forEach((b) => {
+            b.disabled = true;
+            b.classList.remove("selected");
+          });
+          btn.classList.add("selected");
+
+          selectedAnswers[index] = choice.label;
+          feedbackText.textContent = choice.reply;
+          feedbackBox.classList.add("visible");
+        });
+
+        choicesContainer.appendChild(btn);
+      });
+    }
+
+    function renderFinalScreen() {
+      summaryList.innerHTML = "";
+      CONFIG.stages.forEach((stage, idx) => {
+        const li = document.createElement("li");
+        const chosen = selectedAnswers[idx] || "—";
+        li.textContent = `${idx + 1}. ${chosen}`;
+        summaryList.appendChild(li);
+      });
+
+      showScreen(finalScreen);
+      playCelebrationChime();
+    }
+
+    startBtn.addEventListener("click", () => {
+      playSoftTone(523.25, 0.13);
+      currentStageIndex = 0;
+      selectedAnswers = [];
+      renderStage(currentStageIndex);
+      showScreen(questionScreen);
+    });
+
+    nextStepBtn.addEventListener("click", () => {
+      playSoftTone(587.33, 0.13);
+      if (currentStageIndex < CONFIG.stages.length - 1) {
+        currentStageIndex += 1;
+        renderStage(currentStageIndex);
+      } else {
+        renderFinalScreen();
+      }
+    });
+
+    restartBtn.addEventListener("click", () => {
+      playSoftTone(493.88, 0.12);
+      if (!voiceAudio.paused) {
+        voiceAudio.pause();
+        voiceAudio.currentTime = 0;
+      }
+      showScreen(startScreen);
+    });
+
+    soundToggleBtn.addEventListener("click", () => {
+      isSoundEnabled = !isSoundEnabled;
+      if (isSoundEnabled) {
+        soundIcon.textContent = "🔊";
+        soundText.textContent = "الصوت: مفعل";
+        playSoftTone(659.25, 0.12);
+      } else {
+        soundIcon.textContent = "🔇";
+        soundText.textContent = "الصوت: مكتوم";
+      }
+    });
+
+    initContent();
+  </script>
+</body>
+</html>
